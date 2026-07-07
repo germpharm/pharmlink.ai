@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<!--
+  Built by a pharmacist and an AI.
+  No analytics. No cookies. No tracking.
+  We don't need your data. That's the whole point.
+
+  If you're reading source, you might be our kind of people.
+  mmaughan@germpharm.org
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmLink — The Telepharmacy Operating Platform</title>
+    <meta name="description" content="PharmLink is a telepharmacy operating platform built by the operator of a 34-hospital, five-state, 24/7 telepharmacy service. One queue. Full context. Documented proof.">
+
+    <!-- Social -->
+    <meta property="og:title" content="PharmLink">
+    <meta property="og:description" content="The telepharmacy operating platform. One queue. Full context. Documented proof.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pharmlink.ai/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@MatthewMaughan">
+    <meta name="twitter:title" content="PharmLink">
+    <meta name="twitter:description" content="The telepharmacy operating platform.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='12' cy='16' r='7' fill='none' stroke='%230E1F4D' stroke-width='2.5'/><circle cx='22' cy='16' r='7' fill='none' stroke='%2334D27F' stroke-width='2.5'/></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark: #1a1a1a;
+            --mid: #555;
+            --light: #999;
+            --faint: #e0e0e0;
+            --bg: #fafafa;
+            --white: #fff;
+            --navy: #0E1F4D;
+            --green: #34D27F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            background: var(--bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Subtle noise texture */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            opacity: 0.018;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 256px 256px;
+            z-index: 9999;
+        }
+
+        ::selection {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 36px;
+        }
+
+        /* ---- Header ---- */
+        header {
+            padding: 48px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            opacity: 0;
+            animation: fadeDown 0.8s ease-out 0.1s forwards;
+        }
+
+        .wordmark {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--navy);
+            transition: letter-spacing 0.4s ease;
+            cursor: default;
+        }
+
+        .wordmark .g {
+            color: var(--green);
+        }
+
+        .wordmark:hover {
+            letter-spacing: 4px;
+        }
+
+        .wordmark-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--light);
+            letter-spacing: 0.5px;
+        }
+
+        .wordmark-sub a {
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .wordmark-sub a:hover {
+            color: var(--dark);
+        }
+
+        /* ---- Hero ---- */
+        .hero {
+            padding: 88px 0 72px;
+            opacity: 0;
+            animation: fadeUp 1s ease-out 0.3s forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 300;
+            line-height: 1.2;
+            color: var(--black);
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 strong {
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--mid);
+            max-width: 560px;
+            font-weight: 400;
+        }
+
+        .status-pill {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--mid);
+            border: 1px solid var(--faint);
+            border-radius: 999px;
+            padding: 5px 14px;
+            margin-top: 28px;
+            background: var(--white);
+        }
+
+        .status-pill .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 8px;
+        }
+
+        /* ---- Dividers ---- */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, var(--faint) 0%, var(--faint) 40%, transparent 100%);
+        }
+
+        /* ---- Sections ---- */
+        section {
+            padding: 64px 0;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--light);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 1px;
+            background: var(--light);
+            flex-shrink: 0;
+        }
+
+        section p {
+            font-size: 16px;
+            color: var(--dark);
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+
+        section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .muted {
+            color: var(--mid);
+        }
+
+        .lead {
+            font-size: 17px;
+        }
+
+        /* ---- Stats ---- */
+        .stat-row {
+            display: flex;
+            gap: 48px;
+            margin: 40px 0 8px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .stat .number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--navy);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat .label {
+            font-size: 13px;
+            color: var(--light);
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        /* ---- Vision Block ---- */
+        .vision-block {
+            margin: 36px 0 0;
+            padding: 40px;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-block::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 60%, rgba(52,210,127,0.06) 0%, transparent 40%);
+            animation: glow-drift 18s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes glow-drift {
+            0% { transform: translate(0%, 0%) rotate(0deg); }
+            100% { transform: translate(8%, 4%) rotate(1deg); }
+        }
+
+        .vision-block p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.82);
+            margin-bottom: 20px;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        .vision-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .vision-block .highlight {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .vision-block .green {
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        /* ---- Capability cards ---- */
+        .brands {
+            display: flex;
+            gap: 1px;
+            margin-top: 28px;
+            background: var(--faint);
+            border: 1px solid var(--faint);
+            border-radius: 3px;
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            flex: 1;
+            min-width: 180px;
+            padding: 28px;
+            background: var(--white);
+            transition: background 0.35s ease;
+        }
+
+        .brand:hover {
+            background: #f5f5f5;
+        }
+
+        .brand h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+
+        .brand p {
+            font-size: 13px;
+            color: var(--mid);
+            margin-bottom: 0;
+            line-height: 1.55;
+        }
+
+        /* ---- Numbered list (what it does) ---- */
+        .does-list {
+            list-style: none;
+            margin-top: 28px;
+            counter-reset: does;
+        }
+
+        .does-list li {
+            counter-increment: does;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--faint);
+            display: flex;
+            gap: 20px;
+            align-items: baseline;
+        }
+
+        .does-list li:last-child {
+            border-bottom: none;
+        }
+
+        .does-list li::before {
+            content: counter(does, decimal-leading-zero);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--green);
+            flex-shrink: 0;
+        }
+
+        .does-list h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+
+        .does-list p {
+            font-size: 14px;
+            color: var(--mid);
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        /* ---- Closing Tagline ---- */
+        .closing {
+            padding: 72px 0;
+            text-align: center;
+        }
+
+        .tagline {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .tagline span {
+            font-size: 19px;
+            font-weight: 500;
+            color: var(--black);
+            letter-spacing: -0.2px;
+            line-height: 1.6;
+        }
+
+        /* ---- Contact ---- */
+        .contact-row {
+            display: flex;
+            gap: 36px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-row a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--dark);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 3px;
+        }
+
+        .contact-row a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--navy);
+            transition: width 0.3s ease;
+        }
+
+        .contact-row a:hover::after {
+            width: 100%;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--navy);
+            outline-offset: 4px;
+        }
+
+        /* ---- Footer ---- */
+        footer {
+            padding: 40px 0;
+        }
+
+        footer p {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--light);
+        }
+
+        footer a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--dark);
+        }
+
+        /* ---- Scroll Reveal ---- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger .stagger-child {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .stagger .stagger-child:nth-child(2) { transition-delay: 0.12s; }
+        .stagger .stagger-child:nth-child(3) { transition-delay: 0.24s; }
+
+        .stagger.visible .stagger-child {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---- Load Animations ---- */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .hero {
+                padding: 64px 0 48px;
+            }
+
+            .stat-row {
+                gap: 28px;
+            }
+
+            .stat .number {
+                font-size: 28px;
+            }
+
+            .brands {
+                flex-direction: column;
+            }
+
+            .vision-block {
+                padding: 28px;
+            }
+
+            .closing {
+                padding: 48px 0;
+            }
+
+            .tagline span {
+                font-size: 16px;
+            }
+
+            .contact-row {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        /* ---- Reduced Motion ---- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal, .stagger .stagger-child {
+                opacity: 1;
+                transform: none;
+            }
+
+            header, .hero {
+                opacity: 1;
+            }
+        }
+
+        /* ---- Print ---- */
+        @media print {
+            body::after { display: none; }
+            .reveal, .stagger .stagger-child { opacity: 1; transform: none; }
+            header, .hero { opacity: 1; }
+            .vision-block { background: var(--navy); -webkit-print-color-adjust: exact; }
+            .contact-row a::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="wordmark">Pharm<span class="g">Link</span></div>
+            <div class="wordmark-sub"><a href="https://germpharm.org">a GermPharm company</a> &middot; Lebanon, NH</div>
+        </header>
+
+        <div class="hero">
+            <h1>The telepharmacy<br><strong>operating platform.</strong></h1>
+            <p>Software built by the operator of a 34-hospital, five-state, 24/7 telepharmacy service &mdash; to run the whole operation, not just the queue.</p>
+            <div class="status-pill"><span class="dot"></span>Pre-deployment &middot; hardened test environment</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 01 WHY -->
+        <section class="reveal">
+            <h3 class="section-label">01 Why</h3>
+            <p class="lead">Telepharmacists are not less capable than onsite pharmacists. They just pay a tax the software should have removed: <strong>constant context switching.</strong></p>
+            <p class="muted">An onsite pharmacist works one hospital, one EHR, one formulary. A telepharmacist covers dozens &mdash; every switch costs attention, and orders wait. Telepharmacy software exists to make remote verification as reliable as onsite verification, at scale.</p>
+
+            <ol class="does-list">
+                <li>
+                    <div>
+                        <h4>One unified queue</h4>
+                        <p>Every hospital's medication orders flow into a single prioritized work queue. Nothing hides in an EHR window that hasn't had an order in two hours.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h4>Full order context at review</h4>
+                        <p>HL7 orders arrive with lab results and patient information attached, so the platform can account for how long each review takes.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h4>Site-specific reference at hand</h4>
+                        <p>Each hospital has a reference page &mdash; shortages, policies, procedures &mdash; so a telepharmacist operates the same as onsite staff.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h4>Timestamped quality oversight</h4>
+                        <p>When an order is parked for a physician question, every step is recorded. When review time is questioned, you show the timeline &mdash; not reconstruct it from memory.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- 02 THE PLATFORM -->
+        <section class="reveal">
+            <h3 class="section-label">02 The Platform</h3>
+            <p class="muted">Five capability areas that work together as one system of record &mdash; so scheduling, quality, licensure, and invoicing live inside the platform instead of in spreadsheets around it.</p>
+
+            <div class="brands">
+                <div class="brand">
+                    <h4>Connect</h4>
+                    <p>HL7 per hospital. Connect once &mdash; the hospital never reconfigures.</p>
+                </div>
+                <div class="brand">
+                    <h4>Verify</h4>
+                    <p>24/7 unified queue with site reference pages. Every party sees local time.</p>
+                </div>
+                <div class="brand">
+                    <h4>Prove</h4>
+                    <p>Quality events, variances, and a timestamped audit trail, end to end.</p>
+                </div>
+                <div class="brand">
+                    <h4>Staff</h4>
+                    <p>Scheduling, vacation coverage, licensure, training, and competence documentation.</p>
+                </div>
+                <div class="brand">
+                    <h4>Billing</h4>
+                    <p>Billing detail captured at order completion. Invoicing becomes a report, not a project.</p>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat">
+                    <div class="number" data-target="34">0</div>
+                    <div class="label">Hospitals in the operation<br>it was built from</div>
+                </div>
+                <div class="stat">
+                    <div class="number" data-target="5">0</div>
+                    <div class="label">States<br>covered</div>
+                </div>
+                <div class="stat">
+                    <div class="number" data-target="24" data-suffix="/7">0</div>
+                    <div class="label">Continuous<br>operation</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- 03 SECURITY -->
+        <section class="reveal">
+            <h3 class="section-label">03 Security &amp; Compliance</h3>
+            <p class="muted">PharmLink is built to operate as a HIPAA business associate &mdash; security is the architecture, not a feature.</p>
+
+            <div class="vision-block">
+                <p><span class="highlight">Protected health information is encrypted at the field level</span>, behind multi-factor authentication including passkeys, role-based access control, and session monitoring. Every action lands in a complete, end-to-end audit trail.</p>
+                <p>Hospitals connect once, over a site-to-site VPN or TLS-encrypted HL7, to a permanent endpoint. Software promotes through isolated environments &mdash; develop, test, production &mdash; so <span class="green">nothing reaches a live hospital feed unvalidated</span>, and the hospital's connection never changes.</p>
+                <p><span class="highlight">Every system runs under Charter</span> &mdash; our governance framework enforcing hard constraints, human judgment above defined thresholds, and transparent audit trails. Built for international deployment: English and Arabic, native.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- 04 WHO -->
+        <section class="reveal">
+            <h3 class="section-label">04 Who</h3>
+            <p class="lead">Built by <strong>Matthew J. Maughan</strong>, PharmD, MHCDS, CPEL.</p>
+            <p class="muted">Matt built and operates the largest independent telepharmacy network in New England. PharmLink is that decade of operating knowledge, written into software &mdash; designed from running the loop, not from a product spec.</p>
+            <p class="muted">PharmLink, LLC is an independently owned <a href="https://germpharm.org" style="color:var(--mid);">GermPharm</a> company.</p>
+        </section>
+
+        <div class="divider"></div>
+
+        <div class="closing reveal stagger">
+            <div class="tagline">
+                <span class="stagger-child">The queue is the scaffolding.</span>
+                <span class="stagger-child">The operation is the product.</span>
+                <span class="stagger-child">The connection is the moat.</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 05 CONTACT -->
+        <section class="reveal">
+            <h3 class="section-label">05 Contact</h3>
+            <div class="contact-row">
+                <a href="mailto:mmaughan@germpharm.org">mmaughan@germpharm.org</a>
+                <a href="https://x.com/MatthewMaughan">@MatthewMaughan</a>
+                <a href="https://github.com/germpharm">GitHub</a>
+            </div>
+        </section>
+
+        <footer class="reveal">
+            <p>&copy; 2026 PharmLink, LLC &nbsp;&middot;&nbsp; <a href="https://germpharm.org">GermPharm</a> &nbsp;&middot;&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="/eula.html">Terms</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Scroll reveal
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    entry.target.querySelectorAll('.number[data-target]').forEach(animateCounter);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(function(el) {
+            observer.observe(el);
+        });
+
+        // Counter animation
+        function animateCounter(el) {
+            var target = parseInt(el.dataset.target);
+            var suffix = el.dataset.suffix || '';
+            var prefix = el.dataset.prefix || '';
+            var duration = 1200;
+            var start = performance.now();
+
+            function update(now) {
+                var elapsed = now - start;
+                var progress = Math.min(elapsed / duration, 1);
+                var eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = prefix + Math.round(eased * target) + suffix;
+                if (progress < 1) requestAnimationFrame(update);
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // Respect reduced motion
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.number[data-target]').forEach(function(el) {
+                el.textContent = (el.dataset.prefix || '') + el.dataset.target + (el.dataset.suffix || '');
+            });
+            document.querySelectorAll('.reveal').forEach(function(el) {
+                el.classList.add('visible');
+            });
+        }
+    </script>
+</body>
+</html>
